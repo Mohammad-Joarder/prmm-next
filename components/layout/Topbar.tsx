@@ -60,7 +60,7 @@ function RakutenLogo() {
         className="font-semibold text-[15px] tracking-tight"
         style={{ fontFamily: 'Lexend, sans-serif', color: 'var(--text-primary)' }}
       >
-        PRMM-Next
+        PRMM-Next-2
       </span>
     </div>
   )

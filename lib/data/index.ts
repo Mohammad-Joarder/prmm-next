@@ -101,7 +101,7 @@ export const campaigns: Campaign[] = [
   },
   {
     id: 'cmp_4474', merchantId: 'mch_8841200', name: 'CA クーポン — 夏限定',
-    productGroup: 'direct', status: 'paused', channel: 'CA', mode: 'custom',
+    productGroup: 'direct', status: 'paused', channel: 'CA', mode: 'manual',
     dailyBudget: 5000, totalBudget: 150000, startDate: '2026-05-15', endDate: '2026-06-15',
     spend7d: 0, impressions7d: 0, clicks7d: 0, orders7d: 0, roas7d: null,
     reach7d: 0, ctr7d: 0, cpc7d: 0, bidStrategy: 'Fixed CPC', extensions: [],
@@ -111,7 +111,7 @@ export const campaigns: Campaign[] = [
   },
   {
     id: 'cmp_4476', merchantId: 'mch_8841200', name: '秋毛糸 — RPP手動入札',
-    productGroup: 'direct', status: 'live', channel: 'RPP Search', mode: 'custom',
+    productGroup: 'direct', status: 'live', channel: 'RPP Search', mode: 'manual',
     dailyBudget: 12000, totalBudget: 360000, startDate: '2026-06-15', endDate: '2026-09-30',
     spend7d: 78400, impressions7d: 148000, clicks7d: 2960, orders7d: 84, roas7d: 2.9,
     reach7d: 0, ctr7d: 2.0, cpc7d: 26.5, bidStrategy: 'Fixed CPC', extensions: [],

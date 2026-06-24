@@ -220,7 +220,7 @@ export default function CampaignDetailPage() {
   }
 
   const isLive = campaign.status === 'live'
-  const isManual = mode === 'custom'
+  const isManual = mode === 'manual'
   const isDirectRPP = campaign.productGroup === 'direct'
   const isAwareness = campaign.productGroup === 'awareness'
   const showKeywords = ['direct', 'awareness'].includes(campaign.productGroup)
@@ -251,7 +251,7 @@ export default function CampaignDetailPage() {
     updateCampaign(c.id, {
       name, dailyBudget: Number(dailyBudget) || c.dailyBudget,
       totalBudget: Number(totalBudget) || c.totalBudget,
-      bidStrategy, startDate, endDate, mode: mode as 'auto' | 'custom',
+      bidStrategy, startDate, endDate, mode: mode as 'auto' | 'semi' | 'manual',
       keywords, itemBids, excludeItems, bidMultipliers, audienceIds, extensions,
     })
     setTimeout(() => { setSaving(false); showToast(tl.campaignDetail.savedToast, 'success') }, 600)
@@ -904,9 +904,10 @@ export default function CampaignDetailPage() {
             </div>
 
             <FieldRow label={tl.campaignDetail.mode}>
-              <select value={mode} onChange={(e) => setMode(e.target.value as 'auto' | 'custom')} className={inputCls}>
+              <select value={mode} onChange={(e) => setMode(e.target.value as 'auto' | 'semi' | 'manual')} className={inputCls}>
                 <option value="auto">{tl.campaigns.modeAuto}</option>
-                <option value="custom">{tl.campaigns.modeCustom}</option>
+                <option value="semi">Semi-Auto</option>
+                <option value="manual">Manual</option>
               </select>
             </FieldRow>
 

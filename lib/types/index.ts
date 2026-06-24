@@ -33,7 +33,7 @@ export interface Campaign {
   productGroup: ProductGroup
   status: CampaignStatus
   channel: string
-  mode: 'auto' | 'custom'
+  mode: 'auto' | 'semi' | 'manual'
   dailyBudget: number
   totalBudget: number
   startDate: string
@@ -47,6 +47,7 @@ export interface Campaign {
   ctr7d: number
   cpc7d: number
   bidStrategy: string
+  subProducts?: SubProductConfig[]
   keywords?: Keyword[]
   itemBids?: ItemBid[]
   excludeItems?: ExcludeItem[]
@@ -56,6 +57,25 @@ export interface Campaign {
   autoActivities?: AutoActivity[]
   extensions: string[]
   createdAt: string
+}
+
+export type SubProductType =
+  | 'RPP' | 'BTA' | 'ITA' | 'BTA_GENRE' | 'CA' | 'CPA'
+  | 'RPP_EXP_PMAX' | 'TDA_EXP_PSO'
+  | 'TDA' | 'TDA_KW' | 'CPD'
+
+export interface SubProductConfig {
+  type: SubProductType
+  autoManaged: boolean
+  dailyBudget?: number
+  bidStrategy?: string
+  targetRoas?: number
+  googleAdsAccount?: string
+  merchantCenterId?: string
+  metaAdAccount?: string
+  metaPixelId?: string
+  metaCatalogId?: string
+  status: 'pending' | 'live' | 'paused'
 }
 
 export interface Keyword {

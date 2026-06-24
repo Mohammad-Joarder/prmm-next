@@ -30,17 +30,11 @@ function SortIcon({ active, dir }: { active: boolean; dir: SortDir }) {
     : <ChevronDown size={11} className="text-[var(--brand)]" />
 }
 
-function ModeBadge({ mode, tl }: { mode: 'auto' | 'custom'; tl: ReturnType<typeof t> }) {
+function ModeBadge({ mode, tl }: { mode: 'auto' | 'semi' | 'manual'; tl: ReturnType<typeof t> }) {
+  const label = mode === 'auto' ? `⚡ ${tl.campaigns.modeAuto}` : mode === 'semi' ? '⚙️ Semi-Auto' : `🎛 Manual`
   return (
-    <span
-      className={cn(
-        'inline-flex items-center gap-1 text-2xs font-medium px-1.5 py-0.5 rounded',
-        mode === 'auto'
-          ? 'bg-info-bg text-info'
-          : 'bg-[var(--surface-3)] text-[var(--text-secondary)]',
-      )}
-    >
-      {mode === 'auto' ? `⚡ ${tl.campaigns.modeAuto}` : `🎛 ${tl.campaigns.modeCustom}`}
+    <span className={cn('inline-flex items-center gap-1 text-2xs font-medium px-1.5 py-0.5 rounded', mode === 'auto' ? 'bg-info-bg text-info' : mode === 'semi' ? 'bg-warning/10 text-warning' : 'bg-[var(--surface-3)] text-[var(--text-secondary)]')}>
+      {label}
     </span>
   )
 }

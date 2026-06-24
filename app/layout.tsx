@@ -23,7 +23,7 @@ const mono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'PRMM-Next | Rakuten Ads Platform',
+  title: 'PRMM-Next-2 | Rakuten Ads Platform',
   description: 'Unified Ad Platform — Campaign Management, ECC, Agency, Admin',
 }
 
